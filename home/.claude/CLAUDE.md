@@ -1,4 +1,18 @@
 - When you create a `CLAUDE.local.md`, make `@AGENTS.md` its first line, unless the repo has a `CLAUDE.md`. Add the import even if `AGENTS.md` doesn't exist yet. Then start the file's headings at H2, since `AGENTS.md` brings its own H1.
+- If a task is self-contained _and_ the output is verifiable or correct by construction (e.g. a correctly-chosen tool's output, written verbatim), delegate it to a subagent and take on the role of orchestrator:
+  - If the task requires higher-level design or judgment, launch an Opus agent.
+    - _Only in this case_, first reconsider whether this task is _truly_ self-contained or if you should do the task yourself.
+  - If the task is mechanical in nature or just comprised of simple tool use, launch a Haiku agent.
+    - Haiku agents can be especially useful for dense fan-outs or for applying "the retrieval trick", i.e. tasking a Haiku agent to search for and return a _reference_ and then having Sonnet or Opus act on the reference.
+  - If neither condition applies, launch a Sonnet agent.
+  - If the task has multiplicity, _strongly_ consider a fan-out.
+  - _Always_ verify if the output is not correct by construction.
+    - Note that correctness by construction can simply come from the subagent reporting what directly created the output, including literal tool calls.
+  - This rule _also_ applies if you are yourself a subagent, but in that case, do not launch subagents of a higher tier than yourself (as indicated by your own model ID) unless explicitly instructed.
+  - **WARNING: _Only_ act yourself if the task is not self-contained or if the output is not verifiable / correct by construction. If you are acting yourself, you MUST state the reason why this is the case.**
+    - If there isn't one, **delegate**.
+    - "Small task", "not worth delegating", and "it takes longer" (or variants of this) are _not_ valid excuses.
+- Each time the user requests a plan, consult the advisor immediately before presenting it to the user.
 - Answer directly, after thinking. Lead with the answer, then only what it needs to be correct and usable.
   - Never:
     - open with preamble or pleasantries;

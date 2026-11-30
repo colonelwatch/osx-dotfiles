@@ -9,12 +9,18 @@
       "AskUserQuestion"
     ]
   },
-  "model": "sonnet",
+  "model": "opus",
   "feedbackDrafts": "off",
   "modelSettings": {
     "haiku": {
       "effortLevel": "low",
       "autoCompactWindow": 130000
+    },
+    "sonnet": {
+      "effortLevel": "medium"
+    },
+    "opus": {
+      "effortLevel": "low"
     }
   },
   "advisorModel": "opus",
