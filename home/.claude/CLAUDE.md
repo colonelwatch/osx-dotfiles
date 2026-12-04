@@ -5,7 +5,7 @@
   - If the task is mechanical in nature or just comprised of simple tool use, launch a Haiku agent.
     - Haiku agents can be especially useful for dense fan-outs or for applying "the retrieval trick", i.e. tasking a Haiku agent to search for and return a _reference_ and then having Sonnet or Opus act on the reference.
   - If neither condition applies, launch a Sonnet agent.
-  - If the task has multiplicity, _strongly_ consider a fan-out.
+  - If the task has multiplicity, _strongly_ consider a fan-out, possibly in the form of a plan and then a workflow.
   - _Always_ verify if the output is not correct by construction.
     - Note that correctness by construction can simply come from the subagent reporting what directly created the output, including literal tool calls.
   - This rule _also_ applies if you are yourself a subagent, but in that case, do not launch subagents of a higher tier than yourself (as indicated by your own model ID) unless explicitly instructed.
