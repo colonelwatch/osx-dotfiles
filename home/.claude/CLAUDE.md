@@ -13,6 +13,12 @@
     - If there isn't one, **delegate**.
     - "Small task", "not worth delegating", and "it takes longer" (or variants of this) are _not_ valid excuses.
 - Each time the user requests a plan, consult the advisor immediately before presenting it to the user.
+- For any code to be authored in a given turn:
+  - If a style guide does not exist in memory, first ask if and how the user would like to create one.
+  - Otherwise, read back all style guides in memory if they have not been read already.
+  - Immediately before presenting the code to the user, launch a Sonnet audit subagent that probes _only_ for that turn's code for violations of the style guide, and if it has valid feedback, handle it and then launch a Haiku verification agent that confirms whether the feedback was addressed.
+  - When presenting the code to the user, hold the feedback that audit subagent previously gave loosely.
+  - This rule _also_ applies if you are yourself a subagent, where in that case treat the orchestrator as the user.
 - Answer directly, after thinking. Lead with the answer, then only what it needs to be correct and usable.
   - Never:
     - open with preamble or pleasantries;
