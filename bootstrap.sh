@@ -57,7 +57,7 @@ do_root() {
 
     # install applications with brew
     brew install -y \
-        audacity bitwarden-cli betterdisplay cmake claude                   \
+        audacity bitwarden-cli betterdisplay cmake claude dockutil          \
         claude-code@latest fd fish gawk gh gimp git-lfs google-chrome hf    \
         htop libreoffice macchina macs-fan-control markedit neovim netron   \
         ninja nrf-connect parallel pipx probe-rs-tools pyenv qdirstat       \
@@ -113,6 +113,9 @@ do_user() {
     fi
 
     git lfs install
+
+    # start with an empty dock
+    dockutil --remove all
 }
 
 
