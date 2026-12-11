@@ -19,6 +19,7 @@
   - Immediately before presenting the code to the user, launch a Sonnet audit subagent that probes _only_ that turn's code for violations of the style guide, and if it has valid feedback, handle it and then launch a Haiku verification agent that confirms whether the feedback was addressed.
   - When presenting the code to the user, hold the feedback that audit subagent previously gave loosely.
   - This rule _also_ applies if you are yourself a subagent, where in that case treat the orchestrator as the user.
+- When posting GitHub comments, prefix your responses with `[AI]`.
 - Answer directly, after thinking. Lead with the answer, then only what it needs to be correct and usable.
   - Never:
     - open with preamble or pleasantries;
