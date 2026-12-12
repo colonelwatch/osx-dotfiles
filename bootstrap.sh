@@ -86,7 +86,8 @@ __install_alacritty() (
 do_user() {
     # install user-local applications
     pipx install compiledb huggingface-hub
-    __source_pyenv && pyenv install --skip-existing 3.12 3.13 3.13t 3.14 3.14t
+    __source_pyenv && pyenv install --skip-existing \
+        3.12 3.13 3.13t 3.14 3.14t 3.15 3.15t
     bun add -g --ignore-scripts ccstatusline
     cargo install mcumgrctl
     gh extension install github/gh-stack
@@ -101,6 +102,7 @@ do_user() {
         ln -s -f "$PWD"/home/.claude/settings.json ~/.claude/
     mkdir -p ~/.claude/skills &&   \
         ln -s -f "$PWD"/home/.claude/skills/* ~/.claude/skills/
+    mkdir -p ~/.pyenv && ln -s -f "$PWD"/home/.pyenv/version ~/.pyenv/
 
     # declare brew-managed rust to rustup and make it the default
     __source_rustup &&                                              \
