@@ -34,3 +34,6 @@ set -gx MAKEFLAGS "-j$NPROC"
 
 # build compile database
 set -gx CMAKE_EXPORT_COMPILE_COMMANDS ON
+
+# BATS
+set -gx BATS_LIB_PATH /opt/homebrew/lib

@@ -46,23 +46,28 @@ __launch_sudoloop_interactive() {
 
 
 do_root() {
+    # add tops
+    brew tap bats-core/bats-core && brew trust bats-core/bats-core
+
     # install build dependencies with brew
     brew install -y \
         openssl@3 readline scdoc sqlite3 xz tcl-tk@8 libb2 zstd zlib pkgconfig
 
     # install runtime dependencies with brew
     brew install -y \
-        bun font-ia-writer-duo font-ia-writer-mono font-ia-writer-quattro   \
+        bats-assert bats-file bats-support bun font-ia-writer-duo   \
+        font-ia-writer-mono font-ia-writer-quattro                  \
         font-jetbrains-mono-nerd-font poppler tree-sitter-cli
 
     # install applications with brew
     brew install -y \
-        audacity bitwarden-cli betterdisplay cmake claude dockutil          \
-        claude-code@latest fd fish gawk gh gimp git-lfs google-chrome hf    \
-        htop libreoffice macchina macs-fan-control markedit neovim netron   \
-        ninja nrf-connect parallel pipx probe-rs-tools pyenv qdirstat       \
-        segger-jlink tailscale-app telnet raspberry-pi-imager ripgrep rsync \
-        rumdl rust rustup windows-app wireshark-app xquartz yazi zotero
+        audacity bats-core bitwarden-cli betterdisplay cmake claude         \
+        dockutil claude-code@latest fd fish gawk gh gimp git-lfs            \
+        google-chrome hf htop libreoffice macchina macs-fan-control         \
+        markedit neovim netron ninja nrf-connect parallel pipx              \
+        probe-rs-tools pyenv qdirstat segger-jlink tailscale-app telnet     \
+        raspberry-pi-imager ripgrep rsync rumdl rust rustup windows-app     \
+        wireshark-app xquartz yazi zotero
 
     __install_alacritty
 
