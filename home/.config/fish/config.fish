@@ -37,3 +37,6 @@ set -gx CMAKE_EXPORT_COMPILE_COMMANDS ON
 
 # BATS
 set -gx BATS_LIB_PATH /opt/homebrew/lib
+
+# dynamic linker
+set -gx DYLD_FALLBACK_LIBRARY_PATH "$HOME"/.local/lib
