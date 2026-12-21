@@ -46,7 +46,8 @@ __launch_sudoloop_interactive() {
 
 
 do_root() {
-    # add tops
+    # add taps
+    brew tap oven-sh/bun && brew trust oven-sh/bun
     brew tap bats-core/bats-core && brew trust bats-core/bats-core
 
     # install build dependencies with brew
