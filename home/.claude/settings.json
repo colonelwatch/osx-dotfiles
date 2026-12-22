@@ -17,10 +17,12 @@
       "autoCompactWindow": 130000
     },
     "sonnet": {
-      "effortLevel": "medium"
+      "effortLevel": "medium",
+      "autoCompactWindow": 400000
     },
     "opus": {
-      "effortLevel": "low"
+      "effortLevel": "low",
+      "autoCompactWindow": 1000000
     }
   },
   "advisorModel": "opus",
