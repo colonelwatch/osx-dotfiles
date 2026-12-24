@@ -94,7 +94,7 @@ do_user() {
     pipx install compiledb huggingface-hub
     __source_pyenv && pyenv install --skip-existing \
         3.12 3.13 3.13t 3.14 3.14t 3.15 3.15t
-    bun add -g --ignore-scripts ccstatusline
+    __bun_add_aot ccstatusline
     cargo install mcumgrctl
     gh extension install github/gh-stack
 
@@ -125,6 +125,18 @@ do_user() {
     # start with an empty dock
     dockutil --remove all
 }
+
+
+# assumes each package is a bare name and has an executable of the same name
+__bun_add_aot() (
+    bun add -g --ignore-scripts "$@"  # don't run packages' install scripts
+
+    mkdir -p ~/.local/bin
+    cd ~/.bun/install/global  # where bun compile can find the packages
+    for pkg in "$@"; do
+        bun compile "$pkg" --outfile ~/.local/bin/"$pkg"
+    done
+)
 
 
 __source_pyenv() {

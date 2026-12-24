@@ -9,12 +9,12 @@ set NPROC "$(sysctl -n hw.logicalcpu)"
 
 set -gx EDITOR nvim
 
-fish_add_path -g "$HOME/.local/bin"
-fish_add_path -g "$HOME/go/bin"
-fish_add_path -g "$HOME/.cargo/bin"
-fish_add_path -g "$HOME/.bun/bin"
-fish_add_path -g "$(brew --prefix rustup)/bin"
-fish_add_path -g "$(brew --prefix rsync)/bin"
+
+# add user installs to PATH
+fish_add_path -g    \
+    "$HOME/go/bin" "$HOME/.cargo/bin" "$HOME/.bun/bin"          \
+    "$(brew --prefix rustup)/bin" "$(brew --prefix rsync)/bin"
+fish_add_path -g "$HOME/.local/bin"  # but let `.local/bin` override them all
 
 # https://github.com/fish-shell/fish-shell/issues/2090#issuecomment-421833616
 set -q MANPATH || set MANPATH ''  # initializes MANPATH
